@@ -131,6 +131,9 @@ td.fig img { image-rendering: pixelated; max-height: 52px; vertical-align: middl
 /* libri delle abilita' */
 .libro { background: var(--carta); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 6px 20px 10px; margin: 16px 0 }
 .libro h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
+.libro li { margin: 5px 0 }
+.libro li i { display: block; font-style: normal; font-size: 13.5px; color: var(--tenue) }
+.libro li i::before { content: "Costo: " }
 .libro h3 small { font-family: var(--f-testo); font-size: 14px; color: var(--tenue); font-weight: 400 }
 
 footer { border-top: 1px solid var(--linea); color: var(--tenue); font-size: 13.5px }
