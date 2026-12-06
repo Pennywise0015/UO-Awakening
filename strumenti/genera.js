@@ -131,7 +131,10 @@ function gruppo(g) {
 		for (let i = 0; i < k; i++) {
 			const b = `awk_cr_${g}_${c}_${i}`;
 			if (!CR.has(b + '_nome')) continue;
-			voci.push({ nome: CR.get(b + '_nome'), req: CR.get(b + '_req') || '0', req2: CR.get(b + '_req2'), pic: CR.get(b + '_pic'), col: CR.get(b + '_col'), ris: CR.get(b + '_ris') });
+			const v = ({ nome: CR.get(b + '_nome'), req: CR.get(b + '_req') || '0', req2: CR.get(b + '_req2'), pic: CR.get(b + '_pic'), col: CR.get(b + '_col'), ris: CR.get(b + '_ris') });
+			// Armature superiori: nei dati non hanno il colore, che e' quello del metallo (SPHEREdefs2: orialco_color, titanio_color, cobalto_color).
+			if (!v.col) { const a = /^Armatura in (orialco|titanio|cobalto)/i.exec(v.nome); if (a) v.col = { orialco: '2152', titanio: '2101', cobalto: '2080' }[a[1].toLowerCase()]; }
+			voci.push(v);
 		}
 		if (voci.length) cat.push({ nome, voci });
 	}
