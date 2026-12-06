@@ -1,0 +1,137 @@
+/* UO Awakening - stile del sito. Niente risorse esterne: caratteri di sistema. */
+:root {
+	--fondo: #11131a;
+	--fondo2: #171a23;
+	--carta: #1c202b;
+	--linea: #2f3442;
+	--testo: #dfe6e3;
+	--tenue: #9fb0ad;
+	--oro: #e0b25a;
+	--oro2: #f3d08a;
+	--alba: #e8774a;
+	--verde: #7cc59a;
+	--rosso: #e07a6b;
+	--f-titoli: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+	--f-testo: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+	--raggio: 10px;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body {
+	margin: 0; background: var(--fondo); color: var(--testo); font: 16px/1.6 var(--f-testo);
+}
+a { color: var(--oro2); text-decoration-thickness: 1px; text-underline-offset: 3px }
+a:hover { color: #fff }
+img { max-width: 100% }
+h1, h2, h3, h4 { font-family: var(--f-titoli); font-weight: 600; line-height: 1.25; color: #f4ecd9; letter-spacing: .01em }
+h1 { font-size: clamp(30px, 4vw, 42px); margin: .2em 0 .4em }
+h2 { font-size: 26px; margin: 2em 0 .6em; padding-bottom: .3em; border-bottom: 1px solid var(--linea) }
+h3 { font-size: 20px; margin: 1.6em 0 .5em; color: var(--oro2) }
+h4 { font-size: 17px; margin: 1.2em 0 .4em }
+p, ul, ol { margin: 0 0 1em }
+li { margin: .2em 0 }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .92em; background: var(--fondo2); padding: 1px 5px; border-radius: 4px }
+b, strong { color: #fff }
+
+/* barra in alto */
+.barra { position: sticky; top: 0; z-index: 10; background: rgba(15, 20, 23, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea) }
+.barra .in { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap }
+.marchio { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #f4ecd9; font-family: var(--f-titoli); font-size: 20px; letter-spacing: .12em; white-space: nowrap }
+.marchio img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(224,178,90,.6), 0 0 14px rgba(232,119,74,.45) }
+.marchio span b { color: var(--oro) }
+nav.menu { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto }
+nav.menu a { color: var(--tenue); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 15px }
+nav.menu a:hover { color: #fff; background: var(--carta) }
+nav.menu a[aria-current="page"] { color: #1a1206; background: var(--oro) }
+
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 70px }
+.stretta { max-width: 860px }
+
+/* home: l'immagine di copertina a tutta larghezza */
+.copertina { position: relative; width: 100%; aspect-ratio: 1672 / 941; max-height: 78vh; background: #000 url(sfondo.jpg) center / cover no-repeat }
+.copertina::after { content: ""; position: absolute; inset: auto 0 0 0; height: 32%; background: linear-gradient(180deg, transparent, var(--fondo)) }
+.eroe { text-align: center; padding: 4px 10px 10px; position: relative; z-index: 1; margin-top: -40px }
+.eroe .motto { font-size: 19px; color: var(--testo); max-width: 760px; margin: 0 auto 22px; text-shadow: 0 2px 10px #000 }
+/* testata delle pagine interne */
+.testata { position: relative; background: #000 url(sfondo-piccolo.jpg) center 38% / cover no-repeat; border-bottom: 1px solid var(--linea) }
+.testata::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,19,26,.92) 0%, rgba(17,19,26,.72) 55%, rgba(17,19,26,.35) 100%) }
+.testata .in { position: relative; max-width: 1180px; margin: 0 auto; padding: 34px 20px 26px }
+.testata h1 { margin: 0 0 6px; text-shadow: 0 2px 12px #000 }
+.testata p { margin: 0; color: var(--testo); max-width: 760px; text-shadow: 0 1px 8px #000 }
+.pulsanti { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap }
+.btn { display: inline-block; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--oro); color: var(--oro2); text-decoration: none; font-weight: 600 }
+.btn:hover { background: rgba(224, 178, 90, .12); color: #fff }
+.btn.pieno { background: linear-gradient(180deg, var(--oro2), var(--oro)); color: #1a1206; border-color: transparent }
+.btn.pieno:hover { filter: brightness(1.08); color: #000 }
+
+.griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin: 22px 0 }
+.scheda { display: block; background: var(--carta); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 18px 20px; text-decoration: none; color: var(--testo); transition: border-color .15s, transform .15s }
+a.scheda:hover { border-color: var(--oro); transform: translateY(-2px); color: var(--testo) }
+.scheda h3 { margin: 0 0 6px; font-size: 19px }
+.scheda p { margin: 0; color: var(--tenue); font-size: 15px }
+.scheda .icona { font-size: 26px; line-height: 1; margin-bottom: 8px; display: block }
+
+/* patch note */
+.patch { margin: 0 0 18px; background: var(--fondo2); border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden }
+.patch > summary { cursor: pointer; list-style: none; padding: 14px 18px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap }
+.patch > summary::-webkit-details-marker { display: none }
+.patch > summary::before { content: "▸"; color: var(--oro); transition: transform .15s }
+.patch[open] > summary::before { transform: rotate(90deg) }
+.patch .data { font-family: var(--f-titoli); font-size: 20px; color: #f4ecd9 }
+.patch .sommario { color: var(--tenue); font-size: 15px }
+.patch .corpo { padding: 0 22px 12px 40px }
+.patch h4 { color: var(--oro2); margin-top: .8em }
+.patch ul { padding-left: 1.1em }
+.etichetta { display: inline-block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; background: rgba(232, 119, 74, .18); color: #f6a985; border: 1px solid rgba(232, 119, 74, .4) }
+
+/* pagine con indice laterale */
+.con-indice { display: grid; grid-template-columns: 230px 1fr; gap: 36px; align-items: start }
+nav.indice { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; border-right: 1px solid var(--linea); padding-right: 14px; font-size: 14.5px }
+nav.indice b { display: block; font-family: var(--f-titoli); color: var(--oro); letter-spacing: .06em; margin-bottom: 8px }
+nav.indice a { display: block; color: var(--tenue); text-decoration: none; padding: 3px 0 }
+nav.indice a:hover { color: #fff }
+nav.indice a.sub { padding-left: 12px; font-size: 13.5px }
+@media (max-width: 860px) {
+	.con-indice { grid-template-columns: 1fr }
+	nav.indice { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--linea); padding: 0 0 12px; display: flex; flex-wrap: wrap; gap: 4px 14px }
+	nav.indice b { width: 100%; margin-bottom: 2px }
+	nav.indice a.sub { display: none }
+}
+
+.intro { font-size: 18px; color: var(--tenue); max-width: 820px }
+.nota { background: rgba(224, 178, 90, .08); border-left: 3px solid var(--oro); padding: 12px 16px; border-radius: 0 var(--raggio) var(--raggio) 0; margin: 1em 0 }
+.attenzione { background: rgba(224, 122, 107, .08); border-left-color: var(--rosso) }
+.percorso { font-size: 14px; color: var(--tenue); margin-bottom: 6px }
+.percorso a { color: var(--tenue) }
+
+/* tabelle */
+.tab { width: 100%; overflow-x: auto; margin: 10px 0 18px }
+table { border-collapse: collapse; width: 100%; font-size: 15px }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--linea); vertical-align: middle }
+th { font-family: var(--f-titoli); font-weight: 600; color: var(--oro2); background: var(--fondo2); position: sticky; top: 0 }
+tr:hover td { background: rgba(255, 255, 255, .02) }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+td.fig { width: 64px; text-align: center; padding: 4px }
+td.fig img { image-rendering: pixelated; max-height: 52px; vertical-align: middle }
+.mat { color: var(--tenue); font-size: 14px }
+.mat b { color: var(--testo); font-weight: 600 }
+.alta { color: var(--alba); font-weight: 600 }
+
+/* razze */
+.razze { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px }
+.razza { background: var(--carta); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 16px 18px }
+.razza h3 { margin: 0 0 8px }
+.barre { display: grid; gap: 6px; margin: 10px 0 }
+.barre div { display: grid; grid-template-columns: 44px 1fr 40px; gap: 8px; align-items: center; font-size: 14px; color: var(--tenue) }
+.barre i { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--alba), var(--oro2)) }
+.barre span.v { text-align: right; color: var(--testo); font-variant-numeric: tabular-nums }
+.pelle { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--tenue); margin-right: 14px }
+.pelle i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); display: inline-block }
+
+/* libri delle abilita' */
+.libro { background: var(--carta); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 6px 20px 10px; margin: 16px 0 }
+.libro h3 { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap }
+.libro h3 small { font-family: var(--f-testo); font-size: 14px; color: var(--tenue); font-weight: 400 }
+
+footer { border-top: 1px solid var(--linea); color: var(--tenue); font-size: 13.5px }
+footer .in { max-width: 1180px; margin: 0 auto; padding: 22px 20px }

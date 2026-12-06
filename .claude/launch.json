@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "sito-awakening", "runtimeExecutable": "node", "runtimeArgs": ["C:/UO Awakening/Sviluppo/Sito/strumenti/servi.js"], "port": 8765 }
+  ]
+}
