@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorveglianti e crimini - UO Awakening</title>
+<meta name="description" content="Crimini nascosti, denuncia, indagini con Forensic Evaluation, guardie e pene su UO Awakening.">
+<link rel="icon" href="assets/emblema.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="barra"><div class="in">
+  <a class="marchio" href="index.html"><img src="assets/emblema.png" alt=""><span>UO <b>AWAKENING</b></span></a>
+  <nav class="menu" aria-label="Sezioni">
+    <a href="index.html">Home</a>
+    <a href="gioco.html">Il gioco</a>
+    <a href="razze.html">Razze</a>
+    <a href="abilita.html">Abilità</a>
+    <a href="classi.html">Classi</a>
+    <a href="sindaco.html">Sindaco</a>
+    <a href="sorveglianti.html" aria-current="page">Sorveglianti</a>
+    <a href="ricercati.html">Ricercati</a>
+    <a href="crafting/index.html">Crafting</a>
+    <a href="download.html">Download</a>
+  </nav>
+</div></header>
+<div class="testata"><div class="in"><h1>Sorveglianti e crimini</h1><p>In città chi uccide o ruba non diventa più grigio da solo: qualcuno deve scoprirlo.</p></div></div>
+<main><div class="con-indice">
+<nav class="indice">
+  <b>In questa pagina</b>
+  <a href="#crimini">Crimini nascosti</a>
+  <a href="#denuncia">Se sei la vittima</a>
+  <a href="#sorveglianti">I Sorveglianti</a>
+  <a href="#indagine">Come si indaga</a>
+  <a href="#forensic">Probabilità di Forensic</a>
+  <a href="#guardie">Le guardie</a>
+  <a href="#pene">Pene e penitenza</a>
+</nav>
+<div>
+
+<h2 id="crimini">Crimini nascosti</h2>
+<p>Vale nelle città che hanno una <a href="sindaco.html#pietra">Pietra della Città</a>.</p>
+<ul>
+  <li>Chi uccide, aggredisce o ruba a un altro giocatore <b>non diventa grigio subito</b>: il server apre un fascicolo segreto.</li>
+  <li>Chi si difende non commette nessun crimine: conta chi ha attaccato per primo.</li>
+  <li>Colpire un Sorvegliante in divisa rende grigi all'istante.</li>
+  <li><b>Fuori dalle città</b> un omicidio passa inosservato, a meno che un Sorvegliante trovi il corpo e scopra l'assassino.</li>
+</ul>
+
+<h2 id="denuncia">Se sei la vittima</h2>
+<ul>
+  <li><b>Ti hanno ucciso in città</b>: compare una finestra che ti chiede se vuoi denunciare. Premi Sì.</li>
+  <li><b>Ti hanno derubato o aggredito</b>, oppure hai premuto No: fai doppio clic sulla pietra e scegli <b>Denuncia un crimine</b>, entro 24 ore.</li>
+</ul>
+<p>La denuncia avvisa i Sorveglianti in gioco, lascia 30 minuti invece di 15 per esaminare il corpo e fa crescere la <a href="ricercati.html#taglie">taglia</a>.</p>
+
+<h2 id="sorveglianti">I Sorveglianti</h2>
+<p>Li sceglie il Sindaco, al massimo 10 per città. Chi è grigio o assassino non può entrare, e il Sindaco non può essere anche Sorvegliante.</p>
+<p>Per essere in servizio bisogna indossare la <b>divisa</b>. Per ogni colpevole scoperto ricevono in banca il premio deciso dal Sindaco, pagato dalla Cassa.</p>
+
+<h2 id="indagine">Come si indaga</h2>
+<p>Si usa sempre <b>Forensic Evaluation</b>, con la divisa addosso.</p>
+<ol>
+  <li><b>Il corpo</b>: usala sul cadavere, entro 15 minuti (30 con la denuncia). Scopri come è morta la vittima e da che parte è fuggito il colpevole. Per un furto usala sul derubato, che deve dare il permesso.</li>
+  <li><b>Le tracce</b>: segui la direzione indicata e, arrivato sul posto, usa l'abilità su te stesso.</li>
+  <li><b>I testimoni</b>: usala sugli abitanti della città. Ognuno può ricordare un dettaglio, come un vestito o un colore.</li>
+  <li><b>Il sospetto</b>: usala da vicino su chi credi sia stato. Se è lui, è scoperto. Se non c'entra, non gli succede niente: un innocente non può essere condannato.</li>
+</ol>
+<p>Se il corpo è sparito si riparte dai <b>Fascicoli aperti</b> della pietra. Il fascicolo scade solo dopo 5 ore di gioco del colpevole: uscire dal gioco non lo salva.</p>
+
+<h2 id="forensic">Probabilità di Forensic</h2>
+<p>Ogni passo può fallire; si riprova dopo qualche secondo. Ogni crimine già scoperto del colpevole aggiunge <b>10 punti</b>: più ne ha commessi, più è facile prenderlo. Il massimo è 95%.</p>
+<div class="tab"><table>
+<thead><tr><th>Forensic Evaluation</th><th class="num">Primo crimine</th><th class="num">1 già scoperto</th><th class="num">3 già scoperti</th></tr></thead>
+<tbody>
+<tr><td>0</td><td class="num">20%</td><td class="num">30%</td><td class="num">50%</td></tr>
+<tr><td>25</td><td class="num">45%</td><td class="num">55%</td><td class="num">75%</td></tr>
+<tr><td>50</td><td class="num">70%</td><td class="num">80%</td><td class="num">95%</td></tr>
+<tr><td>75 e oltre</td><td class="num">95%</td><td class="num">95%</td><td class="num">95%</td></tr>
+</tbody></table></div>
+
+<h2 id="guardie">Le guardie</h2>
+<p>Se nessun Sorvegliante è in gioco, le guardie provano da sole una volta per ogni ora di gioco del colpevole.</p>
+<div class="tab"><table>
+<thead><tr><th>Caso</th><th class="num">Di base</th><th class="num">Per ogni altro omicidio o furto</th><th class="num">Massimo</th></tr></thead>
+<tbody>
+<tr><td>Denunciato</td><td class="num">10%</td><td class="num">+2</td><td class="num">40%</td></tr>
+<tr><td>Non denunciato</td><td class="num">5%</td><td class="num">+1</td><td class="num">20%</td></tr>
+</tbody></table></div>
+
+<h2 id="pene">Pene e penitenza</h2>
+<div class="tab"><table>
+<thead><tr><th>Crimini scoperti</th><th>Pena</th></tr></thead>
+<tbody>
+<tr><td>1 e 2</td><td>grigio per 10 minuti</td></tr>
+<tr><td>3 e 4</td><td>grigio permanente</td></tr>
+<tr><td>5</td><td>PK, rosso</td></tr>
+</tbody></table></div>
+<p>Il conto scende di 1 ogni 7 giorni senza crimini scoperti, ma non per i PK. Con il comando <code>.penitenza</code> se ne toglie uno subito: si pagano 10.000 monete per ogni crimine nel conto e si uccidono 50 mostri. La penitenza cancella anche la taglia.</p>
+
+</div></div></main>
+
+<footer><div class="in">UO Awakening, shard italiano di Ultima Online. Ultima Online è un marchio dei rispettivi proprietari; UO Awakening non è affiliato a loro. Le tabelle del crafting e delle razze sono ricavate direttamente dalle script del server.</div></footer>
+</body>
+</html>

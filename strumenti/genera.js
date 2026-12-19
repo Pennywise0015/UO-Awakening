@@ -18,6 +18,9 @@ const MENU = [
 	['razze.html', 'Razze', 'razze'],
 	['abilita.html', 'Abilità', 'abilita'],
 	['classi.html', 'Classi', 'classi'],
+	['sindaco.html', 'Sindaco', 'sindaco'],
+	['sorveglianti.html', 'Sorveglianti', 'sorveglianti'],
+	['ricercati.html', 'Ricercati', 'ricercati'],
 	['crafting/index.html', 'Crafting', 'crafting'],
 	['download.html', 'Download', 'download'],
 ];
