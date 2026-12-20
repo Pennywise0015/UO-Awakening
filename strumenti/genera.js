@@ -223,7 +223,7 @@ function paginaRazze() {
 		const cb = r.base ? uo.colore(r.base) : '#e8d3bd';
 		const c130 = uo.colore(r.pelle130);
 		return `<div class="razza" id="${slug(r.nome)}"><h3>${r.nome}</h3><div class="barre">${barre}</div>
-<p style="margin:.4em 0"><span class="pelle"><i style="background:${cb}"></i>pelle</span><span class="pelle"><i style="background:${c130}"></i>pelle a 130</span></p>
+<p style="margin:.4em 0"><span class="pelle"><i style="background:${cb}"></i>pelle iniziale</span><span class="pelle"><i style="background:${c130}"></i>pelle con la classe al massimo</span></p>
 <p class="mat" style="margin:0">${r.note}</p></div>`;
 	}).join('\n');
 	return pagina({ ...sorgente.meta, corpo: sorgente.corpo.replace('{{razze}}', `<div class="razze">${schede}</div>`) });
