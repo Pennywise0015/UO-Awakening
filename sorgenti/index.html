@@ -10,20 +10,33 @@
     </div>
   </section>
 
-  <h2>Le sezioni</h2>
-  <div class="griglia">
-    <a class="scheda" href="gioco.html"><span class="icona">🗺️</span><h3>Il gioco</h3><p>Creazione del personaggio, esperienza, limiti delle abilità, case, gilde, pulsante Help: come funziona tutto.</p></a>
-    <a class="scheda" href="razze.html"><span class="icona">🧝</span><h3>Razze</h3><p>Dieci razze, ognuna con i suoi limiti di forza, destrezza e intelligenza e il suo colore di pelle.</p></a>
-    <a class="scheda" href="classi.html"><span class="icona">🛡️</span><h3>Classi</h3><p>Le classi di Midian senza ascensioni: razze e classi, abilità e massimi, magie, armature e armi di classe.</p></a>
-    <a class="scheda" href="abilita.html"><span class="icona">✨</span><h3>Abilità</h3><p>Come crescono le abilità, i libri e gli oggetti di ogni classe, i poteri speciali, bardi, ladri e domatori.</p></a>
-    <a class="scheda" href="sindaco.html"><span class="icona">🏛️</span><h3>Sindaco e città</h3><p>La Pietra della Città, l'elezione, i poteri del Sindaco, la Cassa e le case in vendita.</p></a>
-    <a class="scheda" href="sorveglianti.html"><span class="icona">🔎</span><h3>Sorveglianti e crimini</h3><p>Crimini nascosti, denuncia, indagini passo per passo, guardie e pene.</p></a>
-    <a class="scheda" href="ricercati.html"><span class="icona">📜</span><h3>Ricercati e taglie</h3><p>Quanto vale una taglia, come si riscuote e la Bacheca dei Ricercati.</p></a>
-    <a class="scheda" href="crafting/index.html"><span class="icona">⚒️</span><h3>Crafting</h3><p>Tutte le ricette di fabbro, sarto, falegname, tinker, archi, cucina, scriba e alchimia, con figure e materiali.</p></a>
-    <a class="scheda" href="download.html"><span class="icona">⬇️</span><h3>Download</h3><p>Il launcher, il client e come entrare in gioco.</p></a>
+  <h2 class="fregio">Dentro il gioco</h2>
+  <div class="galleria">
+    {{foto:drago|Il drago|Le magie hanno una grafica tutta nuova: questo è il Flame Strike.}}
+    {{foto:mare|Il mare|Blu profondo, con le onde nuove, dal porto di Britain all'isola più lontana.}}
+    {{foto:britain|Britain|Il ritrovo di tutti: qui si parte, si commercia e si vota il Sindaco.}}
+    {{foto:bottega|Case e botteghe|Compra casa, aprila ai clienti e fai lavorare per te un lavorante.}}
+    {{foto:cavalcature|Le cavalcature|Dal cavallo al drago di palude, fino allo scheletro e all'unicorno: le più rare bisogna trovarle.}}
+    {{foto:mostri|I mostri|Creature nuove da affrontare in compagnia, ognuna col suo bottino.}}
   </div>
 
-  <h2 id="patch">Patch note</h2>
+  <h2 class="fregio">Chi vuoi essere?</h2>
+  {{schiera:classi.html}}
+
+  <h2 class="fregio">Le sezioni</h2>
+  <div class="griglia tre">
+    <a class="scheda" href="gioco.html"><span class="icona arte">{{arte:14ec}}</span><h3>Il gioco</h3><p>Creazione del personaggio, esperienza, limiti delle abilità, case, gilde, pulsante Help: come funziona tutto.</p></a>
+    <a class="scheda" href="razze.html"><span class="icona arte">{{gruppo:evocatore,druido,barbaro}}</span><h3>Razze</h3><p>Dieci razze, ognuna con i suoi limiti di forza, destrezza e intelligenza e il suo colore di pelle.</p></a>
+    <a class="scheda" href="classi.html"><span class="icona arte">{{gruppo:mago,guerriero,paladino}}</span><h3>Classi</h3><p>Le classi di Midian senza ascensioni: razze e classi, abilità e massimi, magie, armature e armi di classe.</p></a>
+    <a class="scheda" href="abilita.html"><span class="icona arte">{{arte:efa,5a}}</span><h3>Abilità</h3><p>Come crescono le abilità, i libri e gli oggetti di ogni classe, i poteri speciali, bardi, ladri e domatori.</p></a>
+    <a class="scheda" href="sindaco.html"><span class="icona arte">{{arte:ed4}}</span><h3>Sindaco e città</h3><p>La Pietra della Città, l'elezione, i poteri del Sindaco, la Cassa e le case in vendita.</p></a>
+    <a class="scheda" href="sorveglianti.html"><span class="icona arte">{{arte:14f5}}</span><h3>Sorveglianti e crimini</h3><p>Crimini nascosti, denuncia, indagini passo per passo, guardie e pene.</p></a>
+    <a class="scheda" href="ricercati.html"><span class="icona arte">{{arte:1e5e}}</span><h3>Ricercati e taglie</h3><p>Quanto vale una taglia, come si riscuote e la Bacheca dei Ricercati.</p></a>
+    <a class="scheda" href="crafting/index.html"><span class="icona arte">{{arte:faf}}</span><h3>Crafting</h3><p>Tutte le ricette di fabbro, sarto, falegname, tinker, archi, cucina, scriba e alchimia, con figure e materiali.</p></a>
+    <a class="scheda" href="download.html"><span class="icona arte">{{arte:f6c}}</span><h3>Download</h3><p>Il launcher, il client e come entrare in gioco.</p></a>
+  </div>
+
+  <h2 id="patch" class="fregio">Patch note</h2>
   <p class="intro">Le novità del server, spiegate in breve. Si apre la più recente; clicca sulle altre date per vederle.</p>
 
   <details class="patch" open>
@@ -49,6 +62,7 @@
         <li><b>Icone nello zaino</b>: gli oggetti dei manuali di mago, anacoreta e guerriero (Meditazione, Sfera incantata e gli altri) sono più piccoli.</li>
         <li><b>Pulsante Guild</b>: ora apre l'elenco di <b>tutte le gilde</b>, con il posto in classifica, il capo, i membri e i punti. Da ogni riga apri la scheda con tutte le statistiche, e se non hai una gilda <b>ti candidi da lì</b>. La tua gilda si apre dal pulsante <i>La tua gilda</i>. <a href="gioco.html#classifica">Come funziona</a>.</li>
         <li><b>Gilde sciolte</b>: dopo aver eliminato la pietra di una gilda il server poteva chiudersi. Corretto.</li>
+        <li><b>Il sito è illustrato</b>: foto del gioco, i personaggi di ogni <a href="classi.html">classe</a> e <a href="razze.html">razza</a>, le icone delle <a href="abilita.html">abilità</a>.</li>
       </ul>
     </div>
   </details>

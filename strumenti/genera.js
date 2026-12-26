@@ -203,6 +203,79 @@ function paginaMestiere(m) {
 	});
 }
 
+// ---------- personaggi delle classi e altre figure nelle pagine ----------
+const manichino = require('./manichino.js').crea(UO);
+const { classi: CLASSI, altri: ALTRI } = require('./classi-figure.js');
+const ICONE = require('./icone-abilita.js');
+const NOMI = { cavaliere: 'Cavaliere nero' };
+const personaggi = new Map();
+function personaggio(chi) {
+	const nome = chi;
+	if (!personaggi.has(nome)) {
+		const [pelle, donna, pezzi] = CLASSI[chi] || ALTRI[chi];
+		const f = manichino.personaggio({ donna: !!donna, pelle, pezzi: pezzi.map(p => Array.isArray(p) ? { id: p[0], hue: p[1] } : { id: p, hue: 0 }) });
+		if (f.manca.length) console.log(`attenzione, ${chi}: manca ${f.manca}`);
+		const p = arte.png(f);
+		scrivi(`img/classi/${nome}.png`, p);
+		personaggi.set(nome, { file: `img/classi/${nome}.png`, w: p.readUInt32BE(16), h: p.readUInt32BE(20) });
+	}
+	return personaggi.get(nome);
+}
+const nomeClasse = chi => NOMI[chi] || chi[0].toUpperCase() + chi.slice(1);
+const immagine = (f, alt, scala = 1) => `<img src="{{su}}${f.file}" width="${Math.round(f.w * scala)}" height="${Math.round(f.h * scala)}" alt="${esc(alt)}" loading="lazy">`;
+// icona di un'abilita' (gump 0x6000 + libro * 32 + pulsante, come nel client)
+function icona(chiave) {
+	const n = ICONE.gump(chiave), rel = `img/icone/${chiave.replace('.', '-')}.png`;
+	if (!personaggi.has(rel)) {
+		const px = Buffer.alloc(44 * 44 * 4);
+		if (!manichino.disegna(px, 44, 44, n, 0)) throw new Error('icona che non esiste: ' + chiave);
+		scrivi(rel, arte.png({ w: 44, h: 44, px }));
+		personaggi.set(rel, 1);
+	}
+	return `<img class="pixel" src="{{su}}${rel}" width="44" height="44" alt="" loading="lazy">`;
+}
+// pagina Abilita': personaggio della classe nel titolo del libro, icona davanti a ogni abilita'
+function conIcone(corpo) {
+	let messe = 0;
+	const parti = corpo.split(/(?=<div class="libro" id=")/).map(p => {
+		const m = p.match(/^<div class="libro" id="([a-z]+)">/), l = m && ICONE.libri[m[1]];
+		if (!l) return p;
+		p = p.replace(m[0], `<div class="libro cornice" id="${m[1]}"><div class="figurina">${immagine(personaggio(l.classe), '')}</div>`);
+		return p.replace(/<li><b>([^<]*)<\/b>/g, (t, nome) => {
+			const k = l.icone[nome.trim()]; if (!k) return t;
+			messe++; return `<li class="abi">${icona(k)}<b>${nome}</b>`;
+		});
+	});
+	const attese = Object.values(ICONE.libri).reduce((s, l) => s + Object.keys(l.icone).length, 0);
+	if (messe < attese) console.log(`attenzione: icone messe ${messe}, previste almeno ${attese}`);
+	return parti.join('');
+}
+
+// Segni che si possono scrivere nelle pagine:
+//   {{arte:14ec}} o {{arte:14ec,59}}  figura di un oggetto (id e colore in esadecimale)
+//   {{gruppo:mago,guerriero}}         personaggi delle classi, in piccolo
+//   {{personaggi:sindaco=Il Sindaco}} personaggi con il nome sotto, separati da virgole
+//   {{foto:mare|Titolo|testo}}        una foto di immagini/scene con la cornice
+//   {{schiera:classi.html}}           tutte le classi in fila, ognuna porta alla sua scheda
+function conFigure(corpo) {
+	return corpo
+		.replace(/\{\{arte:([0-9a-f]+)(?:,([0-9a-f]+))?\}\}/g, (_, id, col) => {
+			const f = figura(parseInt(id, 16), col ? parseInt(col, 16) : 0);
+			if (!f) throw new Error('figura che non esiste: ' + id);
+			const b = fs.readFileSync(path.join(OUT, f)), w = b.readUInt32BE(16), h = b.readUInt32BE(20), k = Math.max(1, Math.min(3, Math.floor(96 / Math.max(w, h))));	// ingrandita solo per numeri interi, cosi' resta nitida
+			return `<img class="pixel" src="{{su}}${f}" width="${w * k}" height="${h * k}" alt="">`;
+		})
+		.replace(/\{\{gruppo:([a-z,]+)\}\}/g, (_, l) => l.split(',').map(c => immagine(personaggio(c), '', 0.55)).join(''))
+		.replace(/\{\{personaggi:([^}]+)\}\}/g, (_, l) => `<div class="schiera">${l.split(',').map(x => { const [c, n] = x.split('='); return `<div>${immagine(personaggio(c), n)}<span>${n}</span></div>`; }).join('')}</div>`)
+		.replace(/\{\{foto:([a-z]+)\|([^|}]+)\|([^}]*)\}\}/g, (_, n, t, d) => {
+			const b = fs.readFileSync(path.join(SITO, 'immagini', 'scene', n + '.jpg'));
+			let o = 2; while (!(b[o] === 0xff && b[o + 1] >= 0xc0 && b[o + 1] <= 0xc2)) o += 2 + b.readUInt16BE(o + 2);
+			return `<figure class="foto"><a href="{{su}}img/scene/${n}.jpg"><img src="{{su}}img/scene/${n}.jpg" width="${b.readUInt16BE(o + 7)}" height="${b.readUInt16BE(o + 5)}" alt="${esc(t)}" loading="lazy"></a><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`;
+		})
+		.replace(/\{\{schiera:([^}]*)\}\}/g, (_, dove) => `<div class="schiera">${Object.keys(CLASSI).map(c => `<a href="${dove}#${c}">${immagine(personaggio(c), nomeClasse(c))}<span>${nomeClasse(c)}</span></a>`).join('')}</div>`)
+		.replace(/<div class="libro" id="([a-z]+)">/g, (tutto, c) => CLASSI[c] ? `<div class="libro classe" id="${c}"><div class="ritratto">${immagine(personaggio(c), nomeClasse(c), 1.35)}</div>` : tutto);
+}
+
 // ---------- razze ----------
 const RAZZE = [
 	{ nome: 'Umano', stat: [130, 120, 110], base: 0x83ea, pelle130: 0x819, note: 'La razza più versatile: statistiche equilibrate. Parte da Britain.' },
@@ -216,13 +289,23 @@ const RAZZE = [
 	{ nome: 'Arcano', stat: [105, 65, 200], base: 0x4e0, pelle130: 0x820, note: 'L\'intelligenza più alta: nato per la magia. Parte da Moonglow.' },
 	{ nome: 'Silphide', stat: [100, 80, 200], base: 0x2b1, pelle130: 0x81d, note: 'Magia pura, solo corpo femminile.' },
 ];
+// due figure per razza: pelle iniziale e pelle con la classe al massimo
+const CAPELLI = { Umano: [0x203b, 0x466], Mezzelfo: [0x203c, 0x471], Elfo: [0x203c, 0x45f], 'Elfo oscuro': [0x203c, 0x47e], Nano: [0x203b, 0x21], Mezzorco: [0x2044, 0x455], Demone: [0x203d, 0x455], Vampiro: [0x203c, 0x455], Arcano: [0x203b, 0x47e], Silphide: [0x203c, 0x47e] };
+const BARBE = { Nano: [0x203e, 0x21], Arcano: [0x203e, 0x47e] };
+function corpoRazza(r, pelle, coda) {
+	const donna = r.nome === 'Silphide' || r.nome === 'Elfo';
+	const pezzi = [CAPELLI[r.nome], BARBE[r.nome], [0x1537, 0x1bb], [0x170d, 0], donna && [0x1f7b, 0x1bb]].filter(Boolean).map(([id, hue]) => ({ id, hue }));
+	const p = arte.png(manichino.personaggio({ donna, pelle, pezzi })), file = `img/razze/${slug(r.nome)}${coda}.png`;
+	scrivi(file, p);
+	return immagine({ file, w: p.readUInt32BE(16), h: p.readUInt32BE(20) }, r.nome).replace('{{su}}', '');
+}
 function paginaRazze() {
 	const sorgente = leggiSorgente('razze.html');
 	const schede = RAZZE.map(r => {
 		const barre = ['FOR', 'DES', 'INT'].map((n, i) => `<div>${n}<i style="width:${Math.round(r.stat[i] / 2)}%"></i><span class="v">${r.stat[i]}</span></div>`).join('');
 		const cb = r.base ? uo.colore(r.base) : '#e8d3bd';
 		const c130 = uo.colore(r.pelle130);
-		return `<div class="razza" id="${slug(r.nome)}"><h3>${r.nome}</h3><div class="barre">${barre}</div>
+		return `<div class="razza cornice" id="${slug(r.nome)}"><div class="coppia">${corpoRazza(r, r.base || 0x83ea, '')}${corpoRazza(r, r.pelle130, '-130')}</div><h3>${r.nome}</h3><div class="barre">${barre}</div>
 <p style="margin:.4em 0"><span class="pelle"><i style="background:${cb}"></i>pelle iniziale</span><span class="pelle"><i style="background:${c130}"></i>pelle con la classe al massimo</span></p>
 <p class="mat" style="margin:0">${r.note}</p></div>`;
 	}).join('\n');
@@ -244,11 +327,12 @@ for (const f of fs.readdirSync(path.join(SITO, 'assets'))) {
 	fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 	fs.copyFileSync(path.join(SITO, 'assets', f), path.join(OUT, 'assets', f));
 }
+fs.cpSync(path.join(SITO, 'immagini'), path.join(OUT, 'img'), { recursive: true });
 for (const f of fs.readdirSync(path.join(SITO, 'sorgenti'))) {
 	if (!f.endsWith('.html') || f === 'razze.html') continue;
 	const s = leggiSorgente(f);
 	const profondita = (s.meta.cartella ? 1 : 0);
-	scrivi((s.meta.cartella ? s.meta.cartella + '/' : '') + f.replace(/^crafting-/, ''), pagina({ ...s.meta, profondita, corpo: s.corpo }));
+	scrivi((s.meta.cartella ? s.meta.cartella + '/' : '') + f.replace(/^crafting-/, ''), pagina({ ...s.meta, profondita, corpo: conFigure(f === 'abilita.html' ? conIcone(s.corpo) : s.corpo) }));
 }
 scrivi('razze.html', paginaRazze());
 let tot = 0;
