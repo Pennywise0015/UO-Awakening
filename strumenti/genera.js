@@ -9,7 +9,7 @@ const arte = require('./arte.js');
 const SITO = path.join(__dirname, '..');
 const OUT = path.join(SITO, 'pubblico');
 const SCRIPT = 'C:/UO Awakening/Sviluppo/Script';
-const UO = 'C:/UO Awakening/Client/UO';
+const UO = 'C:/UO Awakening/Sviluppo/Client/UO';
 const uo = arte.crea(UO);
 
 const MENU = [
