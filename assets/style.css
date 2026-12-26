@@ -85,14 +85,14 @@ a.scheda:hover { border-color: var(--oro); transform: translateY(-2px); color: v
 .etichetta { display: inline-block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; background: rgba(232, 119, 74, .18); color: #f6a985; border: 1px solid rgba(232, 119, 74, .4) }
 
 /* pagine con indice laterale */
-.con-indice { display: grid; grid-template-columns: 230px 1fr; gap: 36px; align-items: start }
+.con-indice { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 36px; align-items: start }
 nav.indice { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; border-right: 1px solid var(--linea); padding-right: 14px; font-size: 14.5px }
 nav.indice b { display: block; font-family: var(--f-titoli); color: var(--oro); letter-spacing: .06em; margin-bottom: 8px }
 nav.indice a { display: block; color: var(--tenue); text-decoration: none; padding: 3px 0 }
 nav.indice a:hover { color: #fff }
 nav.indice a.sub { padding-left: 12px; font-size: 13.5px }
 @media (max-width: 860px) {
-	.con-indice { grid-template-columns: 1fr }
+	.con-indice { grid-template-columns: minmax(0, 1fr) }
 	nav.indice { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--linea); padding: 0 0 12px; display: flex; flex-wrap: wrap; gap: 4px 14px }
 	nav.indice b { width: 100%; margin-bottom: 2px }
 	nav.indice a.sub { display: none }
@@ -135,6 +135,74 @@ td.fig img { image-rendering: pixelated; max-height: 52px; vertical-align: middl
 .libro li i { display: block; font-style: normal; font-size: 13.5px; color: var(--tenue) }
 .libro li i::before { content: "Costo: " }
 .libro h3 small { font-family: var(--f-testo); font-size: 14px; color: var(--tenue); font-weight: 400 }
+
+/* ---------- figure del gioco e cornici (stile dell'interfaccia Reale) ---------- */
+/* cornice: filo d'oro doppio con una gemma in ogni angolo */
+.foto, .cornice, .libro.classe, a.scheda { position: relative; border: 1px solid #8a6a2c; border-radius: 4px; box-shadow: inset 0 0 0 3px #12141c, inset 0 0 0 4px rgba(224, 178, 90, .55), 0 6px 18px rgba(0, 0, 0, .35) }
+.foto::after, .cornice::after, .libro.classe::after, a.scheda::after { content: ""; position: absolute; inset: -6px; pointer-events: none; background: url(gemma.svg) left top / 15px no-repeat, url(gemma.svg) right top / 15px no-repeat, url(gemma.svg) left bottom / 15px no-repeat, url(gemma.svg) right bottom / 15px no-repeat }
+a.scheda { background: linear-gradient(180deg, #1d2436, var(--carta)) }
+
+/* titolo al centro fra due fregi */
+h2.fregio { display: flex; align-items: center; gap: 16px; border: 0; padding: 0; font-size: 28px; text-align: center; justify-content: center }
+h2.fregio::before, h2.fregio::after { content: ""; flex: 1; height: 15px; background: url(gemma.svg) right center / 13px no-repeat, linear-gradient(90deg, transparent, var(--oro)) left center / calc(100% - 18px) 1px no-repeat }
+h2.fregio::after { transform: scaleX(-1) }
+
+/* foto del gioco */
+.galleria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0 }
+.foto { margin: 0; background: #12141c; padding: 5px }
+.galleria .foto img { aspect-ratio: 3 / 2; object-fit: cover }
+.foto a { display: block; overflow: hidden }
+.foto img { display: block; width: 100%; height: auto; transition: transform .4s }
+.foto a:hover img { transform: scale(1.04) }
+.foto figcaption { padding: 10px 14px 9px; font-size: 15px; color: var(--tenue) }
+.foto figcaption b { display: block; font: 600 19px var(--f-titoli); color: var(--oro2) }
+
+main > .foto, .con-indice .foto { max-width: 640px; margin: 24px auto }
+.figura { text-align: center }
+.schiera span { white-space: nowrap }
+
+/* pagina Abilita': personaggio nel titolo del libro e icone delle abilita' */
+.libro.cornice { margin: 28px 0; padding: 12px 24px 14px; scroll-margin-top: 80px }
+.figurina { float: right; margin: 2px 0 8px 18px; padding: 8px 12px; background: radial-gradient(70% 55% at 50% 50%, #2c3d6e, transparent) }
+.libro li.abi { list-style: none; position: relative; margin: 10px 0 10px -1.4em; padding-left: 58px; min-height: 46px }
+.libro li.abi > img { position: absolute; left: 0; top: 2px; box-shadow: 0 0 0 1px #8a6a2c, 0 3px 8px rgba(0, 0, 0, .5) }
+
+/* pagina Razze: pelle iniziale e pelle finale */
+.razze { gap: 24px }
+.coppia { display: flex; justify-content: center; gap: 6px; margin: -8px -10px 12px; padding: 14px 0 10px; background: radial-gradient(70% 60% at 50% 50%, #2c3d6e, #161b2b 90%); border-bottom: 1px solid rgba(224, 178, 90, .35) }
+.coppia img { filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .55)) }
+
+/* le classi in fila */
+.schiera { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 6px; max-width: 880px; margin: 22px auto 30px }
+.schiera a, .schiera div { width: 118px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding: 12px 4px 8px; text-decoration: none; border-radius: 8px; color: var(--testo); font: 600 15px var(--f-titoli); background: radial-gradient(60% 40% at 50% 62%, rgba(88, 116, 190, .28), transparent) }
+.schiera a img { transition: transform .15s; filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .55)) }
+.schiera a:hover { color: var(--oro2); background: radial-gradient(60% 40% at 50% 62%, rgba(224, 178, 90, .32), transparent) }
+.schiera a:hover img { transform: translateY(-4px) }
+
+/* scheda di una classe col suo personaggio */
+.libro.classe { padding: 14px 22px 14px 214px; margin: 24px 0; min-height: 310px; scroll-margin-top: 80px }
+.libro.classe .ritratto { position: absolute; left: 8px; top: 8px; bottom: 8px; width: 186px; display: flex; align-items: center; justify-content: center; background: radial-gradient(70% 50% at 50% 50%, #2c3d6e, #161b2b 90%); border-right: 1px solid rgba(224, 178, 90, .35) }
+.libro.classe .ritratto img { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .6)) }
+.libro.classe h3 { margin-top: .3em; font-size: 23px }
+
+/* figure al posto delle icone */
+.griglia.tre { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px }
+.scheda .icona.arte { height: 112px; display: flex; align-items: center; margin-bottom: 10px }
+.scheda .icona.arte img { filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .5)) }
+.scheda .icona.arte img + img { margin-left: 4px }
+.pixel { image-rendering: pixelated }
+h2[id] { scroll-margin-top: 66px }
+
+@media (max-width: 640px) {
+	.barra { position: static }
+	h2[id], .libro.classe { scroll-margin-top: 14px }
+	.galleria { grid-template-columns: 1fr }
+	.schiera { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 8px }
+	.schiera a { flex: 0 0 122px }
+	h2.fregio { font-size: 24px; gap: 10px }
+	.libro.classe { padding: 8px 18px 12px; min-height: 0 }
+	.libro.classe .ritratto { position: static; width: auto; height: 280px; margin: 0 -10px; border-right: 0; border-bottom: 1px solid rgba(224, 178, 90, .35) }
+}
 
 footer { border-top: 1px solid var(--linea); color: var(--tenue); font-size: 13.5px }
 footer .in { max-width: 1180px; margin: 0 auto; padding: 22px 20px }
