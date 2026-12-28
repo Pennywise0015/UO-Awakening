@@ -25,6 +25,7 @@ const MENU = [
 	['sorveglianti.html', 'Sorveglianti', 'sorveglianti'],
 	['ricercati.html', 'Ricercati', 'ricercati'],
 	['fortezze.html', 'Fortezze', 'fortezze'],
+	['boss.html', 'Boss', 'boss'],
 	['crafting/index.html', 'Crafting', 'crafting'],
 	['download.html', 'Download', 'download'],
 ];
