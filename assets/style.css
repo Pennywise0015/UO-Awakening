@@ -206,3 +206,19 @@ h2[id] { scroll-margin-top: 66px }
 
 footer { border-top: 1px solid var(--linea); color: var(--tenue); font-size: 13.5px }
 footer .in { max-width: 1180px; margin: 0 auto; padding: 22px 20px }
+
+/* pagina Case */
+ul.case { list-style: none; padding: 0; margin: 18px 0 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 16px }
+ul.case li { margin: 0; padding: 12px; background: linear-gradient(180deg, #1d2436, var(--carta)); border: 1px solid var(--linea); border-radius: 6px; font-size: 15px; color: var(--tenue); text-align: center }
+ul.case li b { color: var(--oro2) }
+ul.case figure { margin: 0 0 8px; height: 190px; display: flex; align-items: center; justify-content: center }
+ul.case figure a { display: contents }
+ul.case img { max-width: 100%; max-height: 190px; width: auto; height: auto }
+.passi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0 }
+.passi figure { margin: 0; padding: 12px; background: linear-gradient(180deg, #1d2436, var(--carta)); border: 1px solid var(--linea); border-radius: 6px; display: flex; flex-direction: column; justify-content: flex-end }
+.passi img { width: 100%; height: auto }
+.passi figcaption { padding-top: 10px; font-size: 15px; color: var(--tenue); text-align: center }
+.passi figcaption b { display: block; color: var(--oro2) }
+@media (max-width: 640px) { .passi { grid-template-columns: 1fr } .passi figure { max-width: 320px; margin: 0 auto } }
+/* il menu sta su due righe: i titoli raggiunti da un collegamento non finiscono sotto */
+@media (min-width: 901px) { h2[id], h3[id], .libro.cornice, .libro.classe, li[id] { scroll-margin-top: 124px } nav.indice { top: 118px; max-height: calc(100vh - 138px) } }

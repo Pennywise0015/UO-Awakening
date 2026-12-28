@@ -1,0 +1,209 @@
+[
+ {
+  "i": "4212",
+  "nome": "Blue Tent",
+  "prezzo": 22000,
+  "w": 8,
+  "h": 8,
+  "pw": 352,
+  "ph": 406
+ },
+ {
+  "i": "4214",
+  "nome": "Green Tent",
+  "prezzo": 22000,
+  "w": 8,
+  "h": 8,
+  "pw": 352,
+  "ph": 406
+ },
+ {
+  "i": "4210",
+  "nome": "Small Wood House Thatched Roof",
+  "prezzo": 42000,
+  "w": 8,
+  "h": 8,
+  "pw": 312,
+  "ph": 391
+ },
+ {
+  "i": "4206",
+  "nome": "Small Wood House",
+  "prezzo": 44000,
+  "w": 8,
+  "h": 8,
+  "pw": 308,
+  "ph": 391
+ },
+ {
+  "i": "4208",
+  "nome": "Small Wood and Plaster House",
+  "prezzo": 44000,
+  "w": 8,
+  "h": 8,
+  "pw": 308,
+  "ph": 391
+ },
+ {
+  "i": "4202",
+  "nome": "Small Stone House",
+  "prezzo": 46000,
+  "w": 8,
+  "h": 8,
+  "pw": 308,
+  "ph": 391
+ },
+ {
+  "i": "4204",
+  "nome": "Small Brick House",
+  "prezzo": 46000,
+  "w": 8,
+  "h": 8,
+  "pw": 308,
+  "ph": 391
+ },
+ {
+  "i": "4200",
+  "nome": "Small Stone and Plaster House",
+  "prezzo": 100000,
+  "w": 8,
+  "h": 8,
+  "pw": 309,
+  "ph": 390
+ },
+ {
+  "i": "422e",
+  "nome": "Small Stone Shop",
+  "prezzo": 60600,
+  "w": 8,
+  "h": 8,
+  "pw": 308,
+  "ph": 469
+ },
+ {
+  "i": "422f",
+  "nome": "Small Marble Shop",
+  "prezzo": 63000,
+  "w": 7,
+  "h": 8,
+  "pw": 272,
+  "ph": 463
+ },
+ {
+  "i": "423a",
+  "nome": "Wheat Cottage",
+  "prezzo": 75000,
+  "w": 9,
+  "h": 11,
+  "pw": 400,
+  "ph": 513
+ },
+ {
+  "i": "422a",
+  "nome": "Wizards Tower",
+  "prezzo": 88500,
+  "w": 8,
+  "h": 9,
+  "pw": 306,
+  "ph": 561
+ },
+ {
+  "i": "422b",
+  "nome": "Two Story Log Cabin",
+  "prezzo": 97800,
+  "w": 8,
+  "h": 14,
+  "pw": 434,
+  "ph": 637
+ },
+ {
+  "i": "422c",
+  "nome": "Sandstone Patio House",
+  "prezzo": 90900,
+  "w": 12,
+  "h": 10,
+  "pw": 428,
+  "ph": 533
+ },
+ {
+  "i": "422d",
+  "nome": "Two Story Villa",
+  "prezzo": 136500,
+  "w": 12,
+  "h": 12,
+  "pw": 488,
+  "ph": 673
+ },
+ {
+  "i": "4228",
+  "nome": "Large Blacksmithy Shop",
+  "prezzo": 180000,
+  "w": 16,
+  "h": 15,
+  "pw": 642,
+  "ph": 721
+ },
+ {
+  "i": "4229",
+  "nome": "Large Marble Patio House",
+  "prezzo": 199000,
+  "w": 15,
+  "h": 15,
+  "pw": 620,
+  "ph": 793
+ },
+ {
+  "i": "4218",
+  "nome": "Two Story Wood and Plaster House",
+  "prezzo": 193000,
+  "w": 15,
+  "h": 15,
+  "pw": 506,
+  "ph": 779
+ },
+ {
+  "i": "4216",
+  "nome": "Three Room House",
+  "prezzo": 400000,
+  "w": 15,
+  "h": 15,
+  "pw": 617,
+  "ph": 702
+ },
+ {
+  "i": "4224",
+  "nome": "Keep",
+  "prezzo": 665200,
+  "w": 24,
+  "h": 24,
+  "pw": 1032,
+  "ph": 1249
+ },
+ {
+  "i": "4220",
+  "nome": "Two Story Stone and Plaster House",
+  "prezzo": 750000,
+  "w": 15,
+  "h": 15,
+  "pw": 506,
+  "ph": 779
+ },
+ {
+  "i": "4222",
+  "nome": "Tower",
+  "prezzo": 1000000,
+  "w": 24,
+  "h": 16,
+  "pw": 724,
+  "ph": 970
+ },
+ {
+  "i": "4226",
+  "nome": "Castle",
+  "prezzo": 1022800,
+  "w": 31,
+  "h": 32,
+  "pw": 1340,
+  "ph": 1594
+ }
+]

@@ -15,6 +15,9 @@ const uo = arte.crea(UO);
 const MENU = [
 	['index.html', 'Home', 'home'],
 	['gioco.html', 'Il gioco', 'gioco'],
+	['case.html', 'Case', 'case'],
+	['lavorante.html', 'Lavorante', 'lavorante'],
+	['gilde.html', 'Gilde', 'gilde'],
 	['razze.html', 'Razze', 'razze'],
 	['abilita.html', 'Abilità', 'abilita'],
 	['classi.html', 'Classi', 'classi'],
@@ -258,8 +261,17 @@ function conIcone(corpo) {
 //   {{personaggi:sindaco=Il Sindaco}} personaggi con il nome sotto, separati da virgole
 //   {{foto:mare|Titolo|testo}}        una foto di immagini/scene con la cornice
 //   {{schiera:classi.html}}           tutte le classi in fila, ognuna porta alla sua scheda
+//   {{case}} e {{passi}}               le case dell'Architetto (immagini/case, da disegna-case.js) e la casa da zero (disegna-costruita.js)
+const GRUPPI = [['Tende e case piccole', 0, 65000], ['Case medie', 65001, 200000], ['Case grandi', 200001, 800000], ['Torre e castello', 800001, 1e9]];
+function caseArchitetto() {
+	const C = JSON.parse(fs.readFileSync(path.join(SITO, 'immagini', 'case', 'elenco.json'), 'utf8')).sort((a, b) => a.prezzo - b.prezzo), num = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+	return GRUPPI.map(([t, da, a]) => `<h3>${t}</h3>\n<ul class="case">\n` + C.filter(c => c.prezzo >= da && c.prezzo <= a).map(c => `<li><figure><a href="{{su}}img/case/${c.i}.png"><img src="{{su}}img/case/${c.i}.png" width="${c.pw}" height="${c.ph}" alt="${esc(c.nome)}" loading="lazy"></a></figure><b>${esc(c.nome)}</b>: ${c.w}x${c.h}, ${num(c.prezzo)} monete</li>`).join('\n') + '\n</ul>').join('\n');
+}
+const passi = () => `<div class="passi">` + [['1. Il terreno', 'Le fondamenta, da 7x7 a 18x18.'], ['2. I muri', 'Pavimento, muri, finestre e porte.'], ['3. La casa', 'Il secondo piano, il tetto e il giardino.']].map(([t, d], i) => `<figure><img src="{{su}}img/case/costruita${i + 1}.png" alt="${t}" loading="lazy"><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('') + '</div>';
 function conFigure(corpo) {
 	return corpo
+		.replace('{{case}}', caseArchitetto)
+		.replace('{{passi}}', passi)
 		.replace(/\{\{arte:([0-9a-f]+)(?:,([0-9a-f]+))?\}\}/g, (_, id, col) => {
 			const f = figura(parseInt(id, 16), col ? parseInt(col, 16) : 0);
 			if (!f) throw new Error('figura che non esiste: ' + id);
