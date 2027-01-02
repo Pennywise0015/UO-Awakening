@@ -24,6 +24,7 @@ const MENU = [
 	['sindaco.html', 'Sindaco', 'sindaco'],
 	['sorveglianti.html', 'Sorveglianti', 'sorveglianti'],
 	['ricercati.html', 'Ricercati', 'ricercati'],
+	['eroi.html', 'Eroi e criminali', 'eroi'],
 	['fortezze.html', 'Fortezze', 'fortezze'],
 	['boss.html', 'Boss', 'boss'],
 	['crafting/index.html', 'Crafting', 'crafting'],
