@@ -17,6 +17,7 @@ const MENU = [
 	['gioco.html', 'Il gioco', 'gioco'],
 	['case.html', 'Case', 'case'],
 	['lavorante.html', 'Lavorante', 'lavorante'],
+	['navi.html', 'Navi e pesca', 'navi'],
 	['gilde.html', 'Gilde', 'gilde'],
 	['razze.html', 'Razze', 'razze'],
 	['abilita.html', 'Abilità', 'abilita'],
